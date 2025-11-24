@@ -1,0 +1,118 @@
+<html>
+<head><title>Registration Form</title>
+<style>
+        body {
+            background-color:lightblue;
+            font-family: Arial, sans-serif;
+        }
+
+        form {
+            background-color:lightyellow;
+            width: 400px;
+            margin:  auto;
+            padding: 25px 40px;
+            border: 2px solid #d2b48c;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: inline-block;
+            width: 120px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 65%;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        textarea {
+            resize: none;
+            height: 60px;
+        }
+
+        fieldset {
+	   
+            border: 1px solid #00000;
+            border-radius: 5px;
+            padding: 10px;
+            width: 90%;
+        }
+
+        legend {
+            font-weight: bold;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        button {
+            background-color:pink;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        button:hover {
+            background-color:lavender;
+        }
+
+        .buttons {
+            text-align: center;
+        }
+    </style></head>
+<body>
+	<form>
+	<center><h1>REGISTRATION FORM</H1></center>
+		<label><b>Name:&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp</b></label>
+		<input type="text" name="name"/><br><br>
+		<label><b>Password:&nbsp</b></label>
+		<input type="password" name="password"/><br><br>
+		<label><b>Mobile No:</b></label>
+		<input type="text" value="+91"size="1"/><br><br>
+		<label><b>Address:&nbsp&nbsp&nbsp&nbsp</b></label>
+		<textarea name="address"></textarea><br><br>
+		<label><b>D.O.B:&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp</b></label>
+		<input type="date" name="age"><br><br>
+		<label><b>Email:&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp</b></label>
+		<input type="text" name="email"/><br><br>
+		<label><b>Nationality:</b></label>
+			<select>
+				<option>Indian</option>
+				<option>American</option>
+				<option>Canadian</option>
+				<option>Pakistani</option>
+				<option>Nepali</option>
+			</select><br><br>
+		<label><b>Gender:</b></label><br>
+		<input type="radio" id="male" name="Gender" value="Male"><label>Male</label>
+		<input type="radio" id="Female" name="Gender" value="Female"><label>Female</label>
+		<input type="radio" id="Other" name="Gender" value="Other"><label>Other</label><br><br>
+			<fieldset><legend><b>Language known:</b></legend><br><br>
+				<input type="checkbox"><label>Malayalam</label><br><br>
+				<input type="checkbox"><label>English</label><br><br>
+				<input type="checkbox"><label>Hindi</label>
+			</fieldset><br><br>
+		<button type="clear">CLEAR</button><button type="submit">SUBMIT</button>
+	</form>
+</body>
+</html>

@@ -1,0 +1,30 @@
+body{
+background-color:black;
+}
+h1{
+color:yellow;
+font-style:bold italic;
+text-align:center;
+}
+p{
+ color:skyblue;
+font-style:bold italic;
+font-weight:bold;
+font-size:20px;
+}
+h3{
+color:yellow;
+font-weight:bold";
+}
+ol{
+color:lightblue;
+}
+ul{
+color:lavender;
+}
+dt{
+color:orange;
+}
+dd{
+color:lightyellow
+}

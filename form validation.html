@@ -1,0 +1,122 @@
+<html>
+<head>
+<title>Welcome To Registration Form</title>
+<style>
+body{
+	background-color:lightyellow;
+	font-family:Arial,sans-serif;
+     }
+label {
+  width: 180px;
+  font-size: 20px;
+  display: inline-block;
+  text-align: right;
+}
+
+input {
+  padding: 6px;
+  width: 300px;
+  font-size: 14px;
+  border-radius: 4px;
+  border: 1px solid blue;
+}
+
+button {
+  width: 150px;
+  padding: 10px;
+  font-size: 18px;
+  background-color: lightseagreen;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: teal;
+}
+</style>
+
+<script>
+function validate() {
+  var name = document.getElementById("nam").value.trim();
+  var passwd = document.getElementById("pwd").value;
+  var confirmpwd = document.getElementById("cnfpwd").value;
+  var phone = document.getElementById("pno").value.trim();
+
+  if (name === "") {
+    alert('Name cannot be blank');
+    return false;
+  } else if (!isNaN(name)) {
+    alert('Name must contain alphabets only!');
+    return false;
+  } else if (passwd === "") {
+    alert('Enter a password');
+    return false;
+  } else if (passwd.length < 8) {
+    alert('Password must be at least 8 characters long');
+    return false;
+  } else if (confirmpwd === "") {
+    alert('Please confirm your password');
+    return false;
+  } else if (confirmpwd.length < 8) {
+    alert('Confirm password must be at least 8 characters long');
+    return false;
+  } else if (passwd !== confirmpwd) {
+    alert('Passwords do not match');
+    return false;
+  } else if (phone === "") {
+    alert('Enter your phone number');
+    return false;
+  } else if (isNaN(phone)) {
+    alert('Invalid phone number (must be digits only)');
+    return false;
+  } else if (phone.length !== 10) {
+    alert('Phone number must be exactly 10 digits');
+    return false;
+  } else {
+    alert('Thank you for registration!');
+    return true;
+  }
+}
+</script>
+</head>
+
+<body><center>
+<h1>Form Validation</h1>
+<form style="width:900px;" onsubmit="return validate()">
+  <label>Name:</label>
+  <input type="text" placeholder="Enter your name" id="nam"><br><br>
+
+  <label>Password:</label>
+  <input type="password" placeholder="Enter password" id="pwd"><br><br>
+
+  <label>Confirm Password:</label>
+  <input type="password" placeholder="Confirm password" id="cnfpwd"><br><br>
+
+  <label>Phone Number:</label>
+  <input type="text" placeholder="Enter phone number" id="pno"><br><br>
+
+  <button type="submit">Submit</button>
+</center>
+</form>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

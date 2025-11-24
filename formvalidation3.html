@@ -1,0 +1,183 @@
+<html>
+<head>
+<title>Registration Form</title>
+<style>
+    body {
+        background-color:lavender ;
+        font-family: Arial, sans-serif;
+    }
+
+    form {
+        background-color: lightyellow;
+        width: 400px;
+        margin: auto;
+        padding: 25px 40px;
+        border: 3px solid grey;
+        border-radius: 8px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #808000;
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: inline-block;
+        width: 120px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    textarea,
+    select {
+        width: 65%;
+        padding: 6px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    textarea {
+        resize: none;
+        height: 60px;
+    }
+
+    fieldset {
+        border: 1px solid #000;
+        border-radius: 5px;
+        padding: 10px;
+        width: 90%;
+    }
+
+    legend {
+        font-weight: bold;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+        margin-right: 8px;
+    }
+
+    button {
+        background-color:  #808080;
+        border: none;
+        padding: 6px 15px;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+        margin: 8px;
+    }
+
+    button:hover {
+        background-color: grey;
+        color: white;
+    }
+
+    .buttons {
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+    <form onsubmit="return validateForm()">
+        <center><h1>REGISTRATION FORM</h1></center>
+
+        <label>Name:</label>
+        <input type="text" id="name" name="name"><br><br>
+
+        <label>Password:</label>
+        <input type="password" id="password" name="password"><br><br>
+
+        <label>Confirm Password:</label>
+        <input type="password" id="confirmPassword" name="confirmPassword"><br><br>
+
+        <label>Mobile No:</label>
+        <input type="text" id="mobile" name="mobile"><br><br>
+
+        <label>Address:</label>
+        <textarea name="address"></textarea><br><br>
+
+        <label>D.O.B:</label>
+        <input type="date" name="age"><br><br>
+
+        <label>Email:</label>
+        <input type="text" name="email"><br><br>
+
+        <label>Nationality:</label>
+        <select>
+            <option>Indian</option>
+            <option>American</option>
+            <option>Canadian</option>
+            <option>Pakistani</option>
+            <option>Nepali</option>
+        </select><br><br>
+
+        <label>Gender:</label><br>
+        <input type="radio" id="male" name="Gender" value="Male"><label>Male</label>
+        <input type="radio" id="female" name="Gender" value="Female"><label>Female</label>
+        <input type="radio" id="other" name="Gender" value="Other"><label>Other</label><br><br>
+
+        <fieldset>
+            <legend><b>Language known:</b></legend><br>
+            <input type="checkbox" name="lang"><label>Malayalam</label><br><br>
+            <input type="checkbox" name="lang"><label>English</label><br><br>
+            <input type="checkbox" name="lang"><label>Hindi</label>
+        </fieldset><br><br>
+
+        <div class="buttons">
+            <button type="reset">CLEAR</button>
+            <button type="submit">SUBMIT</button>
+        </div>
+    </form>
+
+    <script>
+        function validateForm() {
+            const name = document.getElementById("name").value;
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            const mobile = document.getElementById("mobile").value;
+
+            const namePattern = /^[A-Za-z ]+$/;
+            if (name === "") {
+                alert("Please enter your name.");
+                return false;
+            }
+            if (!namePattern.test(name)) {
+                alert("Name should contain only alphabets.");
+                return false;
+            }
+
+           
+            const passwordPattern = /^(?=.*[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{8}$/;
+	     if(password == ""){ 
+		alert('Enter a Password');
+ 		return false;
+	    }
+            if (!passwordPattern.test(password)) {
+                alert("Password must be exactly 8 characters long and include at least one special character.");
+                return false;
+            }
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match.");
+                return false;
+            }
+	    const mobilePattern = /^[0-9]{10}$/;
+ 	    if(mobile == ""){ 
+		alert('Enter a mobile number');
+ 		return false;
+	    }
+            if (!mobilePattern.test(mobile)) {
+                alert("Please enter a valid 10-digit mobile number (only digits).");
+                return false;
+            }
+
+            alert("Form submitted successfully!");
+            return true;
+        }
+    </script>
+</body>
+</html>
